@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a31">
+<title>WISHES.EXE</title>
+<style>
+:root{color-scheme:dark;--ink:#dce7ff;--muted:#a6b5d1;--edge:#7284a9;--navy:#101a31}
+*{box-sizing:border-box}
+html{background:#080c1a}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px Tahoma,Verdana,Arial,sans-serif;background:radial-gradient(ellipse at 18% 0%,#304d82 0,transparent 42%),radial-gradient(ellipse at 90% 42%,#352b55 0,transparent 45%),linear-gradient(145deg,#0d162a,#090e1e 70%);padding:clamp(10px,4vw,48px) 12px 32px}
+.desktop{max-width:1120px;margin:auto}
+.window{border:1px solid #90a5c8;box-shadow:0 0 0 1px #0b1425,0 20px 70px #0007,inset 0 1px #e1eaff;background:#101a2d}
+.titlebar{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;min-height:34px;background:linear-gradient(180deg,#7c9ace 0%,#34548c 49%,#243969 51%,#172b54 100%);box-shadow:inset 0 1px #dce8ff;border-bottom:1px solid #080f24;font-size:12px;letter-spacing:.04em;font-weight:bold}
+.titleleft{display:flex;align-items:center;gap:8px}
+.fileicon{width:12px;height:12px;background:linear-gradient(135deg,#dce8ff,#7a92be);border:1px solid #263d6a;box-shadow:1px 1px #10172b}
+.chrome{display:flex;gap:4px}
+.chrome i{display:grid;place-items:center;width:21px;height:19px;color:#15223c;font: bold 13px Arial;background:linear-gradient(#f3f5fd,#a0b0c9);border:1px solid #14233b;box-shadow:inset 1px 1px white,inset -1px -1px #6b7890;font-style:normal}
+.hero{padding:clamp(20px,4vw,44px) clamp(14px,3vw,34px);background:linear-gradient(115deg,#273853,#121e35 62%,#25223e);border-bottom:1px solid #70809c;position:relative;overflow:hidden}
+.hero h1{position:relative;margin:0;font:900 clamp(32px,7vw,72px)/1 Arial,sans-serif;letter-spacing:-.055em;color:#e3ebfa;background:linear-gradient(#fff 10%,#afc6e7 46%,#7287a8 50%,#e0e6f4 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero:after{content:'';position:absolute;right:-16%;top:-200%;width:48%;height:440%;border:1px solid #8da7d136;border-radius:50%;transform:rotate(-30deg);box-shadow:0 0 40px #94b5ff15;pointer-events:none}
+.inventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px;background:linear-gradient(135deg,#131e33,#111a2b)}
+.item{min-width:0;display:flex;flex-direction:column;background:linear-gradient(150deg,#27374e,#182338 65%);border:1px solid #61718e;box-shadow:inset 1px 1px #a5b5cf35,2px 3px #05091080}
+.art{margin:0;aspect-ratio:1;overflow:hidden;background:#142039;border-bottom:1px solid #71819f;position:relative}
+.art img{width:100%;height:100%;display:block;object-fit:contain;filter:none}
+.art:focus-visible,.link:focus-visible{outline:2px solid #cce4ff;outline-offset:3px}
+.index{position:absolute;left:8px;top:8px;background:#0b1528c9;border:1px solid #a6b9dc80;color:#dbe8ff;font:10px monospace;padding:4px 6px;pointer-events:none}
+.info{padding:12px;display:flex;flex-direction:column;flex:1;gap:7px}
+.store{font:10px/1.3 monospace;text-transform:uppercase;letter-spacing:.09em;color:#b6c8e7}
+.name{font-size:clamp(14px,1.8vw,19px);line-height:1.2;margin:0;color:#f1f5ff;overflow-wrap:anywhere}
+.desc{font-size:12px;line-height:1.35;color:#b7c5dd;margin:0}
+.price{font: bold 16px/1.3 monospace;margin:3px 0 2px;color:#d4e5ff}
+.price.unknown{font-size:12px;font-weight:normal;color:#aab8d0}
+.link{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;color:#142340;background:linear-gradient(180deg,#e1e8f4,#a6bad5 50%,#95aac7 51%,#c2d0e6);border:1px solid #111c2c;box-shadow:inset 1px 1px #f7fbff,inset -1px -1px #788ba9;text-decoration:none;font-weight:bold;font-size:12px}
+.link:hover{background:#e2edff}
+.link:active{box-shadow:inset 1px 1px #637592}
+.status{border-top:1px solid #7384a4;background:#b8c5d9;color:#23344f;padding:8px 11px;display:flex;justify-content:space-between;gap:8px;font:11px/1.4 monospace}
+.footer{font:11px/1.5 Tahoma,Arial,sans-serif;color:#a6b5d1;margin:13px 3px 0}
+.footer small{font-size:inherit}
+.taskbar{margin-top:16px;display:flex;align-items:center;gap:8px;background:linear-gradient(#2c497c,#1b315b);border:1px solid #657fae;padding:5px;color:#cbd9f4;font:11px monospace;box-shadow:0 5px 15px #0004}
+.taskbar span{border:1px solid #738bb54f;padding:6px 9px;background:#14264b80}
+.taskbar .end{margin-left:auto;background:none;border:0}
+@media(max-width:760px){
+.inventory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:9px}
+.info{padding:10px;gap:6px}
+.status{font-size:10px}
+.hero h1{letter-spacing:-.045em}
+}
+@media(max-width:380px){
+body{padding:9px 6px 20px}
+.inventory{gap:7px;padding:6px}
+.info{padding:8px}
+.name{font-size:13px}
+.desc{font-size:11px}
+.link{font-size:11px;padding:8px 6px}
+.price{font-size:14px}
+.status{flex-wrap:wrap}
+}
+@media(max-width:300px){
+.inventory{grid-template-columns:1fr}
+}
+@supports not (aspect-ratio:1){
+.art img{height:auto}
+}
+</style>
+</head>
+<body>
+<main class="desktop">
+<section class="window" aria-label="WISHES.EXE">
+<div class="titlebar"><span class="titleleft"><span class="fileicon" aria-hidden="true"></span> WISHES.EXE</span><span class="chrome" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+<header class="hero"><h1>WISHES.EXE</h1></header>
+<div class="inventory">
+
+<article class="item">
+<a class="art" href="https://www.ozon.ru/product/figurka-dark-souls-rytsar-sigvard-iz-katariny-dark-souls-siegward-of-catarina-9sm-1768972718/" target="_blank" rel="noopener noreferrer" aria-label="Сигвард из Катарины, открыть товар">
+<img src="assets/images/01_siegward.jpg" width="1024" height="1024" alt="Сигвард из Катарины"><span class="index">01 / 07</span></a>
+<div class="info"><span class="store">Ozon</span>
+<h2 class="name">Сигвард из Катарины</h2>
+<p class="desc">Фигурка · 9 см</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.ozon.ru/product/figurka-dark-souls-rytsar-sigvard-iz-katariny-dark-souls-siegward-of-catarina-9sm-1768972718/" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://www.ozon.ru/product/figurka-povelitel-pepla-dark-souls-dark-souls-4863814107/" target="_blank" rel="noopener noreferrer" aria-label="Повелитель Пепла, открыть товар">
+<img src="assets/images/02_soul_of_cinder.jpg" width="1024" height="1024" alt="Повелитель Пепла"><span class="index">02 / 07</span></a>
+<div class="info"><span class="store">Ozon</span>
+<h2 class="name">Повелитель Пепла</h2>
+<p class="desc">Фигурка · Dark Souls</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.ozon.ru/product/figurka-povelitel-pepla-dark-souls-dark-souls-4863814107/" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://www.ozon.ru/product/figurka-elden-ring-zheleznyy-kulak-aleksandr-gorshok-elden-ring-iron-fist-alexander-pot-boy-12sm-2075942117/" target="_blank" rel="noopener noreferrer" aria-label="Железный Кулак Александр, открыть товар">
+<img src="assets/images/03_iron_fist_alexander.jpg" width="1024" height="1024" alt="Железный Кулак Александр"><span class="index">03 / 07</span></a>
+<div class="info"><span class="store">Ozon</span>
+<h2 class="name">Железный Кулак Александр</h2>
+<p class="desc">Фигурка · Elden Ring · 12 см</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.ozon.ru/product/figurka-elden-ring-zheleznyy-kulak-aleksandr-gorshok-elden-ring-iron-fist-alexander-pot-boy-12sm-2075942117/" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://www.ozon.ru/product/igralnye-karty-elden-ring-vtoroe-izdanie-6265537807/" target="_blank" rel="noopener noreferrer" aria-label="Игральные карты Elden Ring II, открыть товар">
+<img src="assets/images/04_elden_ring_cards.jpg" width="1024" height="1024" alt="Игральные карты Elden Ring II"><span class="index">04 / 07</span></a>
+<div class="info"><span class="store">Ozon</span>
+<h2 class="name">Игральные карты Elden Ring II</h2>
+<p class="desc">Второе издание</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.ozon.ru/product/igralnye-karty-elden-ring-vtoroe-izdanie-6265537807/" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://www.ozon.ru/product/kartina-po-nomeram-na-holste-s-podramnikom-40x50-dark-souls-elden-ring-vosslav-solntse-1916855295/" target="_blank" rel="noopener noreferrer" aria-label="Картина по номерам «Восславь солнце», открыть товар">
+<img src="assets/images/05_praise_the_sun.jpg" width="1024" height="1024" alt="Картина по номерам «Восславь солнце»"><span class="index">05 / 07</span></a>
+<div class="info"><span class="store">Ozon</span>
+<h2 class="name">Картина по номерам «Восславь солнце»</h2>
+<p class="desc">40 × 50 см</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.ozon.ru/product/kartina-po-nomeram-na-holste-s-podramnikom-40x50-dark-souls-elden-ring-vosslav-solntse-1916855295/" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://www.wildberries.ru/catalog/258736256/detail.aspx?size=402459152" target="_blank" rel="noopener noreferrer" aria-label="Книга «Кабинет редкостей», открыть товар">
+<img src="assets/images/06_cabinet_of_curiosities.jpg" width="1024" height="1024" alt="Книга «Кабинет редкостей»"><span class="index">06 / 07</span></a>
+<div class="info"><span class="store">Wildberries</span>
+<h2 class="name">Книга «Кабинет редкостей»</h2>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://www.wildberries.ru/catalog/258736256/detail.aspx?size=402459152" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article>
+
+<article class="item">
+<a class="art" href="https://market.yandex.ru/card/kvadratnoye-kashpo-iz-betona-cuby-ms-seroye-500ml-95kh95-sm/6209839144" target="_blank" rel="noopener noreferrer" aria-label="Кашпо Cuby MS, открыть товар">
+<img src="assets/images/07_cuby_ms.jpg" width="1024" height="1024" alt="Кашпо Cuby MS"><span class="index">07 / 07</span></a>
+<div class="info"><span class="store">Яндекс Маркет</span>
+<h2 class="name">Кашпо Cuby MS</h2>
+<p class="desc">Бетон · серое · 500 мл</p>
+<p class="price unknown">Цена в магазине</p>
+<a class="link" href="https://market.yandex.ru/card/kvadratnoye-kashpo-iz-betona-cuby-ms-seroye-500ml-95kh95-sm/6209839144" target="_blank" rel="noopener noreferrer">Открыть товар <span aria-hidden="true">↗</span></a>
+</div>
+</article></div>
+<div class="status"><span>7 объектов</span><span>READY · v1.0</span></div>
+</section>
+<footer class="footer"><small>Изображения стилизованы. Актуальные цены и наличие уточняйте в магазине.</small></footer>
+<div class="taskbar" aria-hidden="true"><span>▣ WISHES.EXE</span><span class="end">SYSTEM READY</span></div>
+</main>
+</body>
+</html>
