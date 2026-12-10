@@ -114,11 +114,13 @@ h1 {
 .art img {width:100%;height:auto;display:block;aspect-ratio:1}
 .info {padding:14px 12px 11px;display:flex;flex-direction:column;flex:1;gap:6px}
 .name {font-size:clamp(17px,1.5vw,21px);line-height:1.13;letter-spacing:-.032em;overflow-wrap:anywhere}
-.desc,.price {font-size:14px;line-height:1.3;color:#444a6c}
-.buy {margin-top:auto;padding-top:10px;justify-content:space-between;gap:6px}
-.price {font-size:13px}
-.link {min-height:44px;box-shadow:var(--raised);font-size:15px;font-weight:700;padding:0 15px;gap:14px;justify-content:center;color:#101433;background:#dce0ef}
-.link svg {width:14px;height:14px;flex-shrink:0}
+.desc {font-size:14px;line-height:1.3;color:#444a6c}
+.detail::before {content:"· "}
+.buy {margin-top:auto;padding-top:10px}
+.link {width:100%;min-height:44px;box-shadow:var(--raised);font-size:15px;font-weight:700;padding:0 14px;gap:9px;color:#131d54;background:#dce0ef}
+.link::before {content:"";flex:none;width:19px;height:19px;background:url(assets/web.svg) center/contain no-repeat}
+.store {line-height:1.2}
+.link svg {margin-left:auto;width:14px;height:14px;flex-shrink:0}
 .link:active,.zoom:active span,.close:active span {box-shadow:var(--pressed)}
 @media (hover:hover) {
   .item:focus-within,.item:hover {box-shadow:var(--raised),0 0 0 1px #fff,0 0 22px #6274fc9c}
@@ -133,7 +135,6 @@ h1 {
 .close span::before {content:"×";font:bold 19px/1 Arial;color:var(--ink)}
 @supports not selector(:popover-open) {.zoom {display:none}}
 footer {margin-top:32px;border-top:1px solid #717bba80;padding-top:20px;gap:18px;color:#b2c2e5}
-footer small {font-size:13px;line-height:1.4}
 .tape {font:bold 16px var(--mono);color:white;white-space:nowrap}
 .colors {margin-left:auto;width:82px;flex:none;height:11px;background:linear-gradient(90deg,#e6eaff 14%,#ffed81 14% 28%,#65edff 28% 42%,#4fe390 42% 56%,#f980fc 56% 70%,#ff4362 70% 84%,#4860fc 84%)}
 .rewind {grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;position:relative;isolation:isolate}
@@ -148,10 +149,7 @@ section:has([value=list]:checked) .cassette {display:none}
 @media (max-width:1020px) {
   .inventory {gap:16px}
   .info {padding:10px 7px 7px}
-  .price {font-size:12px}
   .link {padding:0 10px;gap:8px;font-size:14px}
-  .buy {flex-direction:column;align-items:stretch;gap:8px}
-  .link {justify-content:space-between}
   .planet {width:25.5%;right:2%}
 }
 @media (max-width:760px) {
@@ -189,17 +187,23 @@ section:has([value=list]:checked) .cassette {display:none}
   .art {margin-top:3px}
   .info {padding:9px 5px 5px;gap:5px}
   .name {font-size:clamp(15px,3.8vw,18px);line-height:1.17;letter-spacing:-.023em}
-  .desc,.price {font-size:12px}
+  .desc {font-size:12px}
   .buy {padding-top:6px}
-  .link {justify-content:space-between;padding:0 12px}
+  .link {padding-inline:9px;gap:6px}
+  .link::before {width:16px;height:16px}
+  .link svg {width:12px;height:12px}
   footer {margin-top:22px;gap:10px;padding-top:14px}
-  footer small {font-size:11px}
-  .tape {display:none}
+  .tape {font-size:13px}
   .colors {width:55px;height:9px}
   .rewind {grid-column:span 1;gap:22px}
   .cassette {width:86%}
   .rew-caption {font-size:14px;gap:9px}
   .rew-caption i {width:19px;height:13px}
+}
+@media (max-width:450px) {
+  .detail {display:block}
+  .detail::before {content:none}
+  .detail::first-letter {text-transform:uppercase}
 }
 @media (max-width:370px) {
   .inventory {gap:11px 7px}
@@ -208,20 +212,19 @@ section:has([value=list]:checked) .cassette {display:none}
   .toolbar h2 {font-size:16px}
   .info {padding-inline:4px}
   .name {font-size:14px}
-  .link {padding-inline:7px;font-size:13px;gap:4px}
+  .link {padding-inline:8px;font-size:13px;gap:4px}
+  .link::before {display:none}
 }
 /* The same cards form a compact row view. */
 section:has([value=list]:checked) .inventory {grid-template-columns:1fr;gap:14px}
 section:has([value=list]:checked) .item {display:grid;grid-template-columns:155px 1fr;gap:4px 10px}
 section:has([value=list]:checked) .titlebar {grid-column:1/-1}
 section:has([value=list]:checked) .art {margin:0;align-self:center}
-section:has([value=list]:checked) .buy {justify-content:flex-start;gap:18px}
-section:has([value=list]:checked) .link {flex-grow:0;min-width:130px}
+section:has([value=list]:checked) .link {max-width:230px}
 @media (max-width:760px) {
   section:has([value=list]:checked) .item {grid-template-columns:35% 1fr;gap:4px}
   section:has([value=list]:checked) .info {padding:6px}
-  section:has([value=list]:checked) .buy {gap:6px}
-  section:has([value=list]:checked) .link {min-width:0}
+  section:has([value=list]:checked) .link {max-width:none}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
